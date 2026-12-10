@@ -1,0 +1,22 @@
+name: Bug
+description: Something does not work as the SRS says
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: request_id
+    attributes:
+      label: Request ID
+      description: The X-Request-ID response header, if you have it; it finds the log lines

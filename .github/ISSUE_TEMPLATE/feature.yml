@@ -1,0 +1,30 @@
+name: Feature
+description: A feature or task from the SRS
+title: "[F__] "
+labels: ["feature"]
+body:
+  - type: input
+    id: feature_id
+    attributes:
+      label: Feature ID
+      description: The F-number in the SRS, for example F06
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["Must", "Should", "Could"]
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Copied from the SRS, one per line
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes, open questions, dependencies

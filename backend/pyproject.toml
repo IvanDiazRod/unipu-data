@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unipu-data-backend"
+version = "0.1.0"
+description = "UNIPU Data backend: API, profiling core, permissions, accounts and file loading"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0,<4",
+    "numpy>=2.0",
+    "openpyxl>=3.1",       # .xlsx
+    "xlrd>=2.0.1",         # .xls (old Excel); not tested in the development environment
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "PyJWT[crypto]>=2.7",       # verifies the signature of Google's ID tokens (FR-1.3)
+]
+# worker = ["celery[redis]>=5.4"]                                    # added with the profiling worker
+db = [
+    "psycopg[binary]>=3.2",    # PostgreSQL driver (the SQL migrations and queries are portable; see ADR 0006)
+]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "scipy>=1.14",        # independent reference for the statistics validation tests
+    "httpx>=0.27",        # FastAPI's test client
+    "cryptography>=41",   # the sign-in tests generate their own RSA keys and sign their own tokens
+    "pyyaml>=6",          # repository checks (docker-compose, CI, templates)
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["db/migrations/*.sql"]      # the SQL migrations must travel inside the installed package (the Docker image)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests/db", "tests/auth"]        # helpers shared by the database, sign-in and API tests
+addopts = "-ra -m \"not slow\""
+markers = [
+    "slow: performance checks (run with: pytest -m slow)",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+# The basic set (syntax errors, unused imports and names, common mistakes). Add "I" (import order), "B" (bugbear)
+# and "UP" (modern syntax) one at a time, running `ruff check --fix` after each.
+select = ["E4", "E7", "E9", "F"]
