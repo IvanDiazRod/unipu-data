@@ -36,12 +36,25 @@ def env_names(text: str) -> tuple[set[str], set[str]]:
 
 
 def parse_env(text: str) -> dict[str, str]:
+    """Parse environment values using Docker Compose inline-comment rules."""
     values = {}
+
     for line in text.splitlines():
-        if not line.strip() or line.lstrip().startswith("#") or "=" not in line:
+        line = line.strip()
+
+        if not line or line.startswith("#") or "=" not in line:
             continue
+
         name, _, rest = line.partition("=")
-        values[name.strip()] = rest.split("#", 1)[0].strip()
+
+        # Compose removes leading whitespace before checking inline comments.
+        rest = rest.lstrip()
+
+        if " #" in rest:
+            rest = rest.split(" #", 1)[0]
+
+        values[name.strip()] = rest.strip()
+
     return values
 
 
@@ -181,6 +194,8 @@ def test_env_example_plus_compose_give_a_valid_configuration(compose):
     settings = Settings.from_env(api_environment(compose, parse_env(read(".env.example"))))
     assert settings.env == "development" and "@postgres:5432/" in settings.database_url
     assert settings.valkey_url == "redis://valkey:6379/0" and settings.allowed_domains == frozenset({"unipu.hr"})
+    assert settings.admin_emails == frozenset()
+    assert settings.google_client_id == ""
 
 
 def test_a_file_made_by_init_env_gives_a_valid_configuration_too(compose):

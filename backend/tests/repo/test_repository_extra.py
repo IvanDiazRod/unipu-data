@@ -26,19 +26,26 @@ def read(relative: str) -> str:
 
 
 def parse_env(text: str) -> dict[str, str]:
-    """Docker Compose's .env rules: KEY=value, inline comments start with ' #'."""
-    env = {}
+    """Parse environment values using Docker Compose inline-comment rules."""
+    values = {}
 
     for line in text.splitlines():
         line = line.strip()
 
-        if not line or line.startswith("#"):
+        if not line or line.startswith("#") or "=" not in line:
             continue
 
         name, _, rest = line.partition("=")
-        env[name.strip()] = rest.split(" #", 1)[0].strip()
 
-    return env
+        # Compose removes leading whitespace before checking inline comments.
+        rest = rest.lstrip()
+
+        if " #" in rest:
+            rest = rest.split(" #", 1)[0]
+
+        values[name.strip()] = rest.strip()
+
+    return values
 
 
 def substitute(text: str, env: dict[str, str]) -> str:
