@@ -139,7 +139,7 @@ def _text_decision(
 
 def _as_row_values(n_rows: int, missing: np.ndarray, parsed: np.ndarray, dtype) -> np.ndarray:
     """Place values parsed from the non-missing cells back at their row positions."""
-    row = np.full(n_rows, np.nan if dtype == float else np.datetime64("NaT"), dtype=dtype)
+    row = np.full(n_rows, np.nan if dtype is float else np.datetime64("NaT"), dtype=dtype)
     row[~missing] = parsed
     return row
 

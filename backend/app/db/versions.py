@@ -107,3 +107,6 @@ class Versions:
 
     def stored_bytes(self, tx: Tx, dataset_id: str) -> int:
         return int(tx.scalar("SELECT COALESCE(SUM(total_bytes), 0) FROM dataset_versions WHERE dataset_id = :d", {"d": str(dataset_id)}))
+
+    def has_any(self, tx: Tx, dataset_id: str) -> bool:
+        return (tx.one("""SELECT 1 FROM dataset_versions WHERE dataset_id = :dataset_id LIMIT 1""", {"dataset_id": str(dataset_id)},) is not None)

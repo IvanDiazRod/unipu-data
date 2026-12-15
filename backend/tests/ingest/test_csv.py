@@ -31,7 +31,7 @@ def test_everything_is_read_as_text_so_nothing_is_lost():
     assert frame["zip"].tolist() == ["01234", "00099", ""]               # leading zeros survive
     assert frame["amount"].tolist() == ["1.50", "007", "3"]
     assert frame["flag"].tolist() == ["TRUE", "NA", ""]                  # "NA" stays a value; blank stays ""
-    assert all(dtype == object or str(dtype) in ("str", "string") for dtype in frame.dtypes)
+    assert all(str(dtype) in ("object", "str", "string") for dtype in frame.dtypes)
 
 
 def test_whitespace_in_cells_is_preserved_for_the_quality_report():

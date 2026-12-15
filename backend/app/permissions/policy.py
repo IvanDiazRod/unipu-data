@@ -35,8 +35,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 
 from .models import (
-    ANONYMOUS, AccountType, Action, Actor, DatasetAccess, Decision, Forbidden, NotFound,
-    Outcome, Principal, Reason, Role, Unauthenticated, UserId, Visibility, require_aware,
+    ANONYMOUS, AccountType, Action, Actor, DatasetAccess, Decision, NotFound,
+    Outcome, Principal, Reason, Role, UserId, Visibility, require_aware,
 )
 
 # ======================================================================================

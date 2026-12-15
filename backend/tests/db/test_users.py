@@ -1,6 +1,6 @@
 """Users in the database and the SQL UserStore: creation, handles, quotas, roles, and concurrency. SQLite and PostgreSQL."""
 import threading
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 
 import pytest
 from dbsupport import BACKENDS, NOW, add_user, database
@@ -8,7 +8,6 @@ from dbsupport import BACKENDS, NOW, add_user, database
 from app.accounts import (
     GB, MB, AuditEntry, InvalidRole, LastAdmin, RoleService, RoleSettings, TemporaryAccountRole, parse_admin_emails,
 )
-from app.db import IntegrityError
 from app.db.audit import add_audit, recent_audit
 from app.db.users import (
     AccountAlreadyExists, HandleTaken, InvalidHandle, SqlUserStore, Users,

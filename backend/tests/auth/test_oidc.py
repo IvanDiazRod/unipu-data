@@ -131,7 +131,8 @@ def forge(payload: dict, secret=SECRET):
 def test_any_change_to_the_cookie_is_detected():
     sealed = seal_attempt(attempt(), SECRET)
     head, payload, mac = sealed.split(".")
-    other = json.loads(base64.urlsafe_b64decode(payload + "==")); other["r"] = "/admin"
+    other = json.loads(base64.urlsafe_b64decode(payload + "=="))
+    other["r"] = "/admin"
     tampered_payload = b64url(json.dumps(other, separators=(",", ":")).encode())
     for bad in (f"{head}.{tampered_payload}.{mac}", f"{head}.{payload}.{mac[:-2]}AA", f"v2.{payload}.{mac}",
                 f"{head}.{payload}", f"{sealed}.extra", "", "garbage", "v1..", "v1.!!!.!!!", "x" * 3000):

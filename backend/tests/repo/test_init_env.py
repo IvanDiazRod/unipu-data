@@ -5,7 +5,6 @@ import re
 import tempfile
 from pathlib import Path
 
-import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
 spec = importlib.util.spec_from_file_location("init_env", ROOT / "scripts" / "init_env.py")

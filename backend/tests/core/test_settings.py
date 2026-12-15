@@ -12,8 +12,15 @@ BASE = {
     "DATABASE_URL": "postgresql+psycopg://unipu:dbpass-123@postgres:5432/unipu",
     "VALKEY_URL": "redis://valkey:6379/0",
 }
-PRODUCTION = {**BASE, "ENV": "production", "PUBLIC_BASE_URL": "https://data.unipu.hr",
-              "GOOGLE_CLIENT_ID": "id-123", "GOOGLE_CLIENT_SECRET": "gsecret-456"}
+
+PRODUCTION = {
+    **BASE,
+    "ENV": "production",
+    "PUBLIC_BASE_URL": "https://data.unipu.hr",
+    "FRONTEND_BASE_URL": "https://data.unipu.hr",
+    "GOOGLE_CLIENT_ID": "id-123",
+    "GOOGLE_CLIENT_SECRET": "gsecret-456",
+}
 
 
 def load(**changes):

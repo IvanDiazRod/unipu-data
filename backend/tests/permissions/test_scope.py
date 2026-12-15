@@ -8,7 +8,7 @@ from datetime import timedelta
 from itertools import product
 
 import pytest
-from permission_cases import ACTORS, IN_30_DAYS, NOW, OWNER_ID, SHARED_ID
+from permission_cases import ACTORS, IN_30_DAYS, NOW, OWNER_ID
 
 from app.permissions import (
     AccountType, Action, Actor, DatasetAccess, Role, Visibility, authorize, scope_allows, visible_scope,

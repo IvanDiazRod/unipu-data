@@ -10,7 +10,7 @@ import pytest
 
 from dbsupport import BACKENDS, NOW, add_dataset, add_user, database
 
-from app.db import Database, IntegrityError
+from app.db import IntegrityError
 
 from app.db.migrate import (
     MIGRATIONS_DIR,
